@@ -291,9 +291,9 @@ function hideGate(){var g=$('gate');if(g)g.style.display='none'}
 function startMusic(){if(playing||userPaused)return;var p=au.play();
  if(p&&p.then)p.then(function(){playing=true;ui();hideGate()}).catch(function(){});else{playing=true;ui();hideGate()}}
 function toggleMusic(){if(playing){userPaused=true;playing=false;au.pause();ui()}else{userPaused=false;startMusic()}}
-var evs=['pointerdown','touchend','click','keydown'];
-function onG(e){if(e.target.closest&&e.target.closest('button'))return;startMusic();if(playing)evs.forEach(function(x){document.removeEventListener(x,onG,true)})}
-evs.forEach(function(x){document.addEventListener(x,onG,true)});
+var evs=['touchstart','pointerdown','pointerup','touchend','click','keydown','touchmove','scroll','wheel'];
+function onG(e){if(e.target.closest&&e.target.closest('button'))return;startMusic();if(playing)evs.forEach(function(x){window.removeEventListener(x,onG,true)})}
+evs.forEach(function(x){window.addEventListener(x,onG,{capture:true,passive:true})});
 startMusic();
 var T=Date.parse('2026-12-26T20:00:00+04:00');
 function p2(n){return String(n).padStart(2,'0')}
