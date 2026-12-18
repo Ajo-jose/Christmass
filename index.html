@@ -65,13 +65,6 @@ button{font-family:'Nunito',sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="gate" style="font-family:'Nunito',sans-serif;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:radial-gradient(circle at 50% 35%,#1F6B4A,#0E3B2C 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#FFF6E5;cursor:pointer">
-<div aria-hidden="true" style="font-size:54px;line-height:1;margin-bottom:14px">&#127876;</div>
-<div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:36px;line-height:1.1;margin-bottom:12px">Christmas at the Joses'</div>
-<div style="font-size:20px;line-height:1.4;margin-bottom:30px">You are invited to our family party.</div>
-<div style="min-height:60px;padding:0 34px;border-radius:999px;background:#F4B942;color:#0E3B2C;font-weight:800;font-size:22px;display:inline-flex;align-items:center;gap:10px">Tap to open &#9835;</div>
-<div style="font-size:16px;margin-top:18px;opacity:.85">Turn your sound on for the music.</div>
-</div>
 <div style="width:100%;max-width:430px;margin:0 auto;font-family:'Nunito',sans-serif;color:#FFF6E5;overflow-x:hidden">
 
 <!-- HERO -->
@@ -302,7 +295,6 @@ var evs=['pointerdown','touchend','click','keydown'];
 function onG(e){if(e.target.closest&&e.target.closest('button'))return;startMusic();if(playing)evs.forEach(function(x){document.removeEventListener(x,onG,true)})}
 evs.forEach(function(x){document.addEventListener(x,onG,true)});
 startMusic();
-$('gate').addEventListener('click',function(){userPaused=false;startMusic();hideGate()});
 var T=Date.parse('2026-12-26T20:00:00+04:00');
 function p2(n){return String(n).padStart(2,'0')}
 function tick(){var d=Math.max(0,Math.floor((T-Date.now())/1000));var D=Math.floor(d/86400);d-=D*86400;var H=Math.floor(d/3600);d-=H*3600;var M=Math.floor(d/60);
